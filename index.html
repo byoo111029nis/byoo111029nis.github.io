@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ANIS</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#000;color:#fff;font-family:monospace;overflow-x:hidden}
+#stars{position:fixed;inset:0;z-index:0}
+section{min-height:100vh;padding:24px;position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center}
+.top{position:absolute;top:24px;left:24px;right:24px;display:flex;justify-content:space-between;font-size:11px;letter-spacing:3px;opacity:.8}
+h1{font-size:28vw;line-height:.85;animation:masuk 1.2s cubic-bezier(.2,.8,.2,1) both}
+.welcome{letter-spacing:4px;font-size:11px;margin-top:20px;animation:masuk 1s .6s both}
+.moon{position:absolute;right:-70px;bottom:50px;width:300px;height:300px;border-radius:50%;object-fit:cover;filter:grayscale(1);box-shadow:0 0 80px #ffffff44;animation:bulan 2s .3s both,float 6s 2.3s ease-in-out infinite}
+@keyframes masuk{from{opacity:0;transform:translateY(60px);letter-spacing:20px}to{opacity:1;transform:none}}
+@keyframes bulan{from{opacity:0;transform:translateX(120px) scale(.8)}to{opacity:1;transform:none}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+h2{font-size:34px;line-height:1.1;margin-bottom:20px}
+.item{border-top:1px solid #ffffff33;padding:16px 0}
+.item p{opacity:.65;line-height:1.7;font-size:13px;margin-top:6px}
+.reveal{opacity:0;transform:translateY(50px);transition:all .9s cubic-bezier(.2,.8,.2,1)}
+.reveal.aktif{opacity:1;transform:none}
+.foto{width:100%;margin:20px 0;filter:grayscale(1) contrast(1.1);transform:scale(1.08);transition:all 1.3s cubic-bezier(.2,.8,.2,1)}
+.foto.aktif{transform:scale(1)}
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas>
+
+<section>
+<div class="top"><span>MY IS</span><span>[ @AN15_0XA ]</span></div>
+<h1>ANIS</h1>
+<p class="welcome">WELCOME TO MY WEBSITE</p>
+<img class="moon" src="moon.jpg">
+</section>
+
+<section>
+<div class="top"><span>BIODATA</span><span>[ @AN15_0XA ]</span></div>
+<h2 class="reveal">MY NAME IS<br>MUHAMMAD ANIS</h2>
+<img class="foto" src="foto.jpg">
+<div class="item reveal"><b>BORN</b><p>NOVEMBER 10, 2009 - BALIKPAPAN, EAST KALIMANTAN</p></div>
+<div class="item reveal"><b>AGE: 17 YEARS OLD</b><p>Born on Heroes Day, while everyone was in a ceremony honoring heroes, I was born to become one.</p></div>
+<div class="item reveal"><b>SCHOOL</b><p>PONDOK PESANTREN BOARDING SCHOOL AL - ARSYADI</p></div>
+<div class="item reveal"><b>DREAM</b><p>TO BECOME A SOLDIER (TNI)</p></div>
+<div class="item reveal"><b>MY HOBBIES</b><p>• Ngerakit PC & Elektronik<br>• Coding & Building Programs<br>• Workout & Training</p></div>
+</section>
+
+
+<section>
+<div class="top"><span>BIODATA</span><span>[ @AN15_0XA ]</span></div>
+<h2 class="reveal">SKILLS &<br>DAILY LIFE</h2>
+<img class="foto" src="foto.jpg">
+<div class="item reveal"><b>SKILLS</b><p>CODING PAKE HP DAN AI<br>NGERAKIT BARANG ELEKTRONIK</p></div>
+<div class="item reveal"><b>DAILY IN PONDOK</b><p>MOMEN YANG DAK AKAN AKU LUPAKAN ADALAH DAPAT TUMBUH BESAR DIDALAM PONDOK</p></div>
+<div class="item reveal"><b>CRATERS</b><p>SAYA ORANGNYA PENDIAM KALO BELUM KENAL TAPI JIKA SUDAH KENAL SAYA ORANGNYA NGASIKIN JUGA LO</p></div>
+<div class="item reveal"><b>DREAM</b><p>DOAKAN SAYA YA SUPAYA SAYA BISA MENGGAPAI CITA CITA SAYA MENJADI TNI</p></div>
+</section>
+
+<section>
+<h2 class="reveal">TERIMA KASIH SUDAH MEMBUKA WEBSITE SAYA</h2>
+<p class="reveal" style="opacity:.65;line-height:1.8">PADAHAL SAYA BARU BELAJAR MEMBUAT INI DAN JANGAN LUPA JUGA UNTUK MEMAINKAN GAMENYA YA!</p>
+</section>
+
+<script>
+// bintang luar angkasa
+let c=document.getElementById('stars'),x=c.getContext('2d'),b=[];
+function resize(){c.width=innerWidth;c.height=innerHeight}
+resize();addEventListener('resize',resize);
+for(let i=0;i<180;i++)b.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.6+.3,s:Math.random()*.35+.05,o:Math.random()});
+function gambar(){x.clearRect(0,0,c.width,c.height);b.forEach(s=>{s.y+=s.s;if(s.y>c.height)s.y=0;s.o+=.01;x.globalAlpha=.4+Math.abs(Math.sin(s.o))*.6;x.fillStyle='#fff';x.beginPath();x.arc(s.x,s.y,s.r,0,7);x.fill()});requestAnimationFrame(gambar)}
+gambar();
+
+// animasi muncul pas di-scroll
+let obs=new IntersectionObserver(e=>e.forEach(v=>{if(v.isIntersecting)v.target.classList.add('aktif')}),{threshold:.2});
+document.querySelectorAll('.reveal,.foto').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
