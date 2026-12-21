@@ -50,16 +50,90 @@ h2{font-size:34px;line-height:1.1;margin-bottom:20px}
 <section>
 <div class="top"><span>BIODATA</span><span>[ @AN15_0XA ]</span></div>
 <h2 class="reveal">SKILLS &<br>DAILY LIFE</h2>
-<img class="foto" src="foto.jpg">
+<img class="foto" src="skills.jpg" style="filter:none">
 <div class="item reveal"><b>SKILLS</b><p>CODING PAKE HP DAN AI<br>NGERAKIT BARANG ELEKTRONIK</p></div>
 <div class="item reveal"><b>DAILY IN PONDOK</b><p>MOMEN YANG DAK AKAN AKU LUPAKAN ADALAH DAPAT TUMBUH BESAR DIDALAM PONDOK</p></div>
 <div class="item reveal"><b>CRATERS</b><p>SAYA ORANGNYA PENDIAM KALO BELUM KENAL TAPI JIKA SUDAH KENAL SAYA ORANGNYA NGASIKIN JUGA LO</p></div>
 <div class="item reveal"><b>DREAM</b><p>DOAKAN SAYA YA SUPAYA SAYA BISA MENGGAPAI CITA CITA SAYA MENJADI TNI</p></div>
 </section>
 
+
+<section>
+<div class="top"><span>GAME</span><span>[ @AN15_0XA ]</span></div>
+<h2 class="reveal">MOON<br>DEFENDER</h2>
+<p class="reveal" style="opacity:.65;line-height:1.7;margin-bottom:16px">GESER JARIMU BUAT GERAKIN PESAWAT.<br>HANCURKAN METEORNYA, JANGAN SAMPE NABRAK!</p>
+<div style="display:flex;justify-content:space-between;margin-bottom:10px"><span>SKOR: <b id="skor">0</b></span><span>TERBAIK: <b id="best">0</b></span></div>
+<canvas id="game" width="360" height="440" style="width:100%;background:#050505;border:1px solid #ffffff33;touch-action:none"></canvas>
+<button id="mulai" style="margin-top:16px;padding:16px;background:#fff;color:#000;border:0;font-family:monospace;font-weight:bold;letter-spacing:2px">▶ MULAI MAIN</button>
+</section>
+
 <section>
 <h2 class="reveal">TERIMA KASIH SUDAH MEMBUKA WEBSITE SAYA</h2>
-<p class="reveal" style="opacity:.65;line-height:1.8">PADAHAL SAYA BARU BELAJAR MEMBUAT INI DAN JANGAN LUPA JUGA UNTUK MEMAINKAN GAMENYA YA!</p>
+<p class="reveal" style="opacity:.65;line-height:1.8">PADAHAL SAYA BARU BELAJAR MEMBUAT INI DAN JANGAN LUPA JUGA UNTUK MEMAINKAN GAMENYA YA!</p><img class="foto" src="akhir.jpg" style="filter:none;margin-top:24px">
+</section>
+
+
+
+
+<section>
+<div class="top"><span>PESAN</span><span>[ @AN15_0XA ]</span></div>
+<h2 class="reveal">KIRIM<br>PESAN BUAT SAYA</h2>
+<p class="reveal" style="opacity:.65;line-height:1.7;margin-bottom:20px">TULIS PESANMU DI SINI, NANTI LANGSUNG MASUK KE GMAIL SAYA</p>
+
+<form id="formPesan" class="reveal">
+  <input id="namaPengirim" type="text" placeholder="Nama kamu" required style="width:100%;padding:16px;margin-bottom:12px;background:#111;border:1px solid #ffffff55;color:#fff;font-family:monospace">
+  <textarea id="isiPesan" placeholder="Tulis pesanmu..." required rows="5" style="width:100%;padding:16px;margin-bottom:12px;background:#111;border:1px solid #ffffff55;color:#fff;font-family:monospace"></textarea>
+  <button type="submit" style="width:100%;padding:16px;background:#fff;color:#000;border:0;font-family:monospace;font-weight:bold;letter-spacing:2px">✉ KIRIM PESAN</button>
+  <p id="statusPesan" style="margin-top:14px;font-size:12px;letter-spacing:2px;opacity:.8"></p>
+</form>
+</section>
+
+<script>
+document.getElementById('formPesan').addEventListener('submit', async function(e){
+  e.preventDefault();
+  let status=document.getElementById('statusPesan');
+  status.textContent='LAGI NGIRIM...';
+  try{
+    let res=await fetch('https://formsubmit.co/ajax/muhanis111029@gmail.com',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({
+        name:document.getElementById('namaPengirim').value,
+        message:document.getElementById('isiPesan').value,
+        _subject:'Pesan baru dari website ANIS'
+      })
+    });
+    if(res.ok){
+      status.textContent='✅ PESAN TERKIRIM, MAKASIH YA!';
+      this.reset();
+    }else{
+      status.textContent='❌ GAGAL, COBA LAGI YA';
+    }
+  }catch(err){
+    status.textContent='❌ GAGAL, CEK INTERNETMU';
+  }
+});
+</script>
+
+<section>
+<div class="top"><span>CONNECT</span><span>[ @AN15_0XA ]</span></div>
+<h2 class="reveal">MEDIA<br>SOSIAL SAYA</h2>
+<p class="reveal" style="opacity:.65;line-height:1.7;margin-bottom:24px">FOLLOW YA, JANGAN CUMA DILIHAT DOANG 😭</p>
+
+<a class="reveal" href="https://instagram.com/an15_0xa" target="_blank" style="display:block;color:#fff;text-decoration:none;border:1px solid #ffffff55;padding:20px;margin-bottom:14px">
+  <b style="letter-spacing:2px">📸 INSTAGRAM</b>
+  <p style="opacity:.65;margin-top:6px">@an15_0xa ↗</p>
+</a>
+
+<a class="reveal" href="https://www.tiktok.com/@4nxiys_0x" target="_blank" style="display:block;color:#fff;text-decoration:none;border:1px solid #ffffff55;padding:20px;margin-bottom:14px">
+  <b style="letter-spacing:2px">🎵 TIKTOK</b>
+  <p style="opacity:.65;margin-top:6px">@4nxiys_0x ↗</p>
+</a>
+
+<a class="reveal" href="https://www.youtube.com/@m.anismcpe114" target="_blank" style="display:block;color:#fff;text-decoration:none;border:1px solid #ffffff55;padding:20px;margin-bottom:14px">
+  <b style="letter-spacing:2px">▶️ YOUTUBE</b>
+  <p style="opacity:.65;margin-top:6px">M. ANIS MCPE 11 ↗</p>
+</a>
 </section>
 
 <script>
@@ -74,6 +148,155 @@ gambar();
 // animasi muncul pas di-scroll
 let obs=new IntersectionObserver(e=>e.forEach(v=>{if(v.isIntersecting)v.target.classList.add('aktif')}),{threshold:.2});
 document.querySelectorAll('.reveal,.foto').forEach(el=>obs.observe(el));
+</script>
+
+<script>
+let cv=document.getElementById('game'),g=cv.getContext('2d');
+let main=false,skor=0,best=localStorage.best||0,kapal={x:180},peluru=[],meteor=[],frame=0;
+document.getElementById('best').textContent=best;
+function gerak(e){let r=cv.getBoundingClientRect();let x=(e.touches?e.touches[0].clientX:e.clientX)-r.left;kapal.x=x/r.width*360}
+cv.addEventListener('touchmove',e=>{e.preventDefault();gerak(e)},{passive:false});
+cv.addEventListener('mousemove',gerak);
+document.getElementById('mulai').onclick=()=>{main=true;skor=0;peluru=[];meteor=[];frame=0;document.getElementById('mulai').textContent='MAIN LAGI'};
+function loop(){
+ g.fillStyle='#050505';g.fillRect(0,0,360,440);
+ g.fillStyle='#fff';for(let i=0;i<40;i++)g.fillRect((i*97)%360,(i*57+frame)%440,2,2);
+ // pesawat
+ g.font='34px serif';g.fillText('🚀',kapal.x-17,425);
+ if(main){
+  frame++;
+  if(frame%12==0)peluru.push({x:kapal.x,y:395});
+  if(frame%Math.max(18,55-frame/60|0)==0)meteor.push({x:20+Math.random()*320,y:-20,s:2+Math.random()*2+frame/900});
+  peluru.forEach(p=>{p.y-=7;g.fillStyle='#fff';g.fillRect(p.x-2,p.y,4,12)});
+  meteor.forEach(m=>{m.y+=m.s;g.font='30px serif';g.fillText('☄️',m.x-15,m.y)});
+  peluru=peluru.filter(p=>p.y>0);
+  meteor=meteor.filter(m=>{
+   let kena=peluru.find(p=>Math.abs(p.x-m.x)<22&&Math.abs(p.y-m.y)<22);
+   if(kena){peluru.splice(peluru.indexOf(kena),1);skor+=10;document.getElementById('skor').textContent=skor;return false}
+   if(m.y>405&&Math.abs(m.x-kapal.x)<30){main=false;if(skor>best){best=skor;localStorage.best=best;document.getElementById('best').textContent=best}alert('GAME OVER! Skor kamu '+skor)}
+   return m.y<460;
+  });
+ }else{
+  g.fillStyle='#fff';g.font='16px monospace';g.textAlign='center';g.fillText('PENCET MULAI MAIN',180,220);g.textAlign='left';
+ }
+ requestAnimationFrame(loop);
+}
+loop();
+</script>
+
+<div style="position:fixed;right:16px;bottom:16px;z-index:99;background:#111;border:1px solid #ffffff55;padding:14px;font-family:monospace;max-width:290px">
+  <button id="btnMusik" style="background:#fff;color:#000;border:0;padding:10px 14px;font-family:monospace;font-weight:bold;width:100%">♫ MUSIK</button>
+  <div id="daftarLagu" style="display:none;margin-top:12px">
+    <p style="font-size:12px;opacity:.8;margin-bottom:8px;line-height:1.6">CLARX & HARDDOPE<br>- CASTLE [【entity-NCS¦canonical_name=NCS】]</p>
+    <div id="tempatVideo"></div>
+    <button id="playBtn" style="background:none;color:#fff;border:1px solid #fff;padding:8px 12px;font-family:monospace;width:100%;margin-top:8px">▶ PLAY</button>
+  </div>
+</div>
+<script>
+let nyala=false;
+document.getElementById('btnMusik').onclick=()=>{
+  let d=document.getElementById('daftarLagu');
+  d.style.display=d.style.display=='none'?'block':'none';
+};
+document.getElementById('playBtn').onclick=function(){
+  let t=document.getElementById('tempatVideo');
+  if(!nyala){
+    t.innerHTML='<iframe width="260" height="146" src="https://www.youtube.com/embed/ANygbRCuwZo?autoplay=1&loop=1&playlist=ANygbRCuwZo" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>';
+    this.textContent='⏸ STOP';
+    nyala=true;
+  }else{
+    t.innerHTML='';
+    this.textContent='▶ PLAY';
+    nyala=false;
+  }
+};
+</script>
+
+<div style="position:fixed;left:16px;bottom:16px;z-index:99;font-family:monospace">
+  <button id="btnAlbum" style="background:#fff;color:#000;border:0;padding:10px 14px;font-family:monospace;font-weight:bold">📸 ALBUM</button>
+</div>
+
+<div id="panelAlbum" style="display:none;position:fixed;inset:0;background:#000000f2;z-index:150;padding:24px;overflow-y:auto;font-family:monospace;color:#fff">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+    <h2 style="font-size:28px">ALBUM FOTO</h2>
+    <button id="tutupAlbum" style="background:none;color:#fff;border:1px solid #fff;padding:8px 14px;font-family:monospace">✕ TUTUP</button>
+  </div>
+  <p style="opacity:.65;font-size:12px;letter-spacing:2px;margin-bottom:16px">PENCET FOTO BUAT LIHAT GEDE</p>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+    <div><img class="albumFoto" src="foto.jpg" style="width:100%;height:200px;object-fit:cover;filter:grayscale(1)"><p style="font-size:11px;opacity:.65;margin-top:8px">01 / BIODATA</p></div>
+    <div><img class="albumFoto" src="moon.jpg" style="width:100%;height:200px;object-fit:cover;filter:grayscale(1)"><p style="font-size:11px;opacity:.65;margin-top:8px">02 / BULAN</p></div>
+  </div>
+</div>
+
+<div id="lightbox" style="display:none;position:fixed;inset:0;background:#000;z-index:200;align-items:center;justify-content:center;padding:20px">
+  <img id="fotoGede" style="max-width:100%;max-height:90vh">
+</div>
+
+<script>
+document.getElementById('btnAlbum').onclick=()=>{
+  document.getElementById('panelAlbum').style.display='block';
+};
+document.getElementById('tutupAlbum').onclick=()=>{
+  document.getElementById('panelAlbum').style.display='none';
+};
+document.querySelectorAll('.albumFoto').forEach(f=>{
+  f.onclick=()=>{
+    document.getElementById('fotoGede').src=f.src;
+    document.getElementById('lightbox').style.display='flex';
+  }
+});
+document.getElementById('lightbox').onclick=function(){this.style.display='none'};
+</script>
+
+<script>
+// isi album 15 foto
+let grid=document.querySelector('#panelAlbum div[style*="grid"]');
+if(grid){
+  grid.innerHTML='';
+  for(let i=1;i<=15;i++){
+    grid.innerHTML += '<div><img class="albumFoto" src="album'+i+'.jpg" style="width:100%;height:200px;object-fit:cover"><p style="font-size:11px;opacity:.65;margin-top:8px">'+String(i).padStart(2,'0')+' / ALBUM</p></div>';
+  }
+  document.querySelectorAll('.albumFoto').forEach(f=>{
+    f.onclick=()=>{
+      document.getElementById('fotoGede').src=f.src;
+      document.getElementById('lightbox').style.display='flex';
+    }
+  });
+}
+</script>
+
+<script>
+// foto tersembunyi, disentuh baru muncul
+let petaFoto={
+  'SKILLS':'hidden1.jpg',
+  'DAILY IN PONDOK':'hidden2.jpg',
+  'CRATERS':'hidden3.jpg',
+  'DREAM':'hidden4.png'
+};
+document.querySelectorAll('.item').forEach((item,idx,arr)=>{
+  let judul=item.querySelector('b')?.textContent.trim();
+  if(!petaFoto[judul]) return;
+  // DREAM ada 2, ambil yang terakhir aja (yang di Skills)
+  if(judul=='DREAM' && idx!=arr.length-1 && [...arr].filter(x=>x.querySelector('b')?.textContent.trim()=='DREAM').length>1){
+    let semuaDream=[...arr].filter(x=>x.querySelector('b')?.textContent.trim()=='DREAM');
+    if(item!=semuaDream[semuaDream.length-1]) return;
+  }
+  let hint=document.createElement('p');
+  hint.textContent='👆 SENTUH BUAT LIHAT FOTO';
+  hint.style.cssText='font-size:11px;letter-spacing:2px;opacity:.45;margin-top:10px';
+  item.appendChild(hint);
+  let img=document.createElement('img');
+  img.src=petaFoto[judul];
+  img.style.cssText='width:100%;margin-top:14px;display:none;border:1px solid #ffffff33';
+  if(judul=='DREAM') img.style.background='#fff';
+  item.appendChild(img);
+  item.style.cursor='pointer';
+  item.onclick=()=>{
+    let buka=img.style.display=='none';
+    img.style.display=buka?'block':'none';
+    hint.textContent=buka?'👆 SENTUH BUAT SEMBUNYIKAN':'👆 SENTUH BUAT LIHAT FOTO';
+  };
+});
 </script>
 </body>
 </html>
